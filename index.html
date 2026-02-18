@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explainable EEG Seizure Detection Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Explainable EEG Seizure Detection</h1>
+            <p>Frontend-only demo simulating EEG signals and detecting seizure-like patterns.</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>Simulation Mode:</label>
+                <button id="btn-normal" class="active">Normal Brain Activity</button>
+                <button id="btn-seizure">Seizure-like Activity</button>
+            </div>
+            <div class="status-panel">
+                <h3>Detection Status:</h3>
+                <div id="detection-status" class="status-normal">Normal frequency distribution detected.</div>
+                <div id="detection-details"></div>
+            </div>
+        </div>
+
+        <div class="charts-container">
+            <div class="chart-wrapper">
+                <h2>EEG Waveform (Time Domain)</h2>
+                <canvas id="waveformChart"></canvas>
+            </div>
+            <div class="chart-wrapper">
+                <h2>Frequency Spectrum (Frequency Domain)</h2>
+                <canvas id="spectrumChart"></canvas>
+            </div>
+        </div>
+
+        <div class="explanation-panel">
+            <h3>How it works:</h3>
+            <div class="bands-info">
+                <div class="band-item">
+                    <span class="band-name">Delta (0.5-4 Hz)</span>
+                    <span class="band-desc">Deep sleep</span>
+                    <span id="energy-delta" class="energy-val">-</span>
+                </div>
+                <div class="band-item">
+                    <span class="band-name">Theta (4-8 Hz)</span>
+                    <span class="band-desc">Drowsiness/Meditation</span>
+                    <span id="energy-theta" class="energy-val">-</span>
+                </div>
+                <div class="band-item">
+                    <span class="band-name">Alpha (8-13 Hz)</span>
+                    <span class="band-desc">Relaxed/Calm</span>
+                    <span id="energy-alpha" class="energy-val">-</span>
+                </div>
+                <div class="band-item">
+                    <span class="band-name">Beta (13-30 Hz)</span>
+                    <span class="band-desc">Active thinking/Focus</span>
+                    <span id="energy-beta" class="energy-val">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
